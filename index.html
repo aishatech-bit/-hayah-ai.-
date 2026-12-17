@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hayah AI: your companion for student life</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#f2f6f3;--card:#fff;--ink:#12261d;--mut:#586a60;--pri:#0b4a36;--on:#fff;--acc:#f2b01e;--line:#d9e3dc;--soft:#e4f0e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1612;--card:#15231c;--ink:#e8f1ec;--mut:#9bb0a4;--pri:#46c79a;--on:#05231a;--acc:#f2b01e;--line:#263a30;--soft:#1b2d24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1612;--card:#15231c;--ink:#e8f1ec;--mut:#9bb0a4;--pri:#46c79a;--on:#05231a;--acc:#f2b01e;--line:#263a30;--soft:#1b2d24;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 16px 96px}
+h1{font-size:2rem;line-height:1.1;margin:8px 0 12px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.15rem;margin:0 0 8px;font-weight:600}
+p{margin:0 0 8px}.m{color:var(--mut);font-size:.9rem}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.hero{background:var(--pri);color:var(--on);border:0}.hero .m{color:inherit;opacity:.85}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--pri);color:var(--on);border:0;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+button.g{background:transparent;color:var(--pri);border:1px solid var(--line)}
+button.y{background:var(--acc);color:#2a1d00}
+.hero button{background:var(--acc);color:#2a1d00}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;min-width:0}
+.r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.r>*{flex:1 1 120px}.r>button{flex:0 0 auto}
+.t{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.t:first-of-type{border-top:0}
+.t .x{flex:1;min-width:0;overflow-wrap:anywhere}.done .x{text-decoration:line-through;opacity:.55}
+.chip{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:6px 12px;font-size:.9rem;color:var(--ink);text-decoration:none;margin:0 6px 6px 0}
+#log{max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.b{padding:10px 12px;border-radius:14px;max-width:88%;overflow-wrap:anywhere}.u{align-self:flex-end;background:var(--pri);color:var(--on)}.a{background:var(--soft)}
+.dots span{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:middle}.dots .on{background:var(--acc)}
+.pill{border-radius:99px;padding:2px 9px;font-size:.8rem;background:var(--soft)}.hi{background:var(--acc);color:#2a1d00}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav a{flex:1;text-align:center;padding:12px 4px;color:var(--mut);text-decoration:none;font-size:.85rem;font-weight:600}nav a.on{color:var(--pri);box-shadow:inset 0 3px var(--acc)}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc);transition:width .5s}
+.ch{display:block;width:100%;text-align:left;margin:0 0 8px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}.ch:disabled{opacity:.45;cursor:not-allowed}
+.st{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.st .pill{font-size:.95rem;padding:4px 12px}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--acc);color:#2a1d00;font-weight:800;padding:10px 18px;border-radius:99px;z-index:9;animation:pop .3s ease-out}
+@keyframes pop{from{transform:translate(-50%,16px) scale(.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){.toast,.av,.cf,.bub,.mc{animation:none}.bar i{transition:none}}
+.hero{background:var(--acc);color:#2a1d00;border-bottom:10px solid #151515}.hero button{background:#151515;color:var(--acc)}
+.av{font-size:3rem;display:inline-block;animation:bob 2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) rotate(-5deg)}}
+.bub{background:var(--soft);border-radius:16px;padding:12px;margin:8px 0;animation:pop2 .3s}@keyframes pop2{from{transform:scale(.92);opacity:0}}
+.gc{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:8px solid var(--acc);margin-bottom:10px;padding:14px;transition:transform .2s}.gc:hover{transform:scale(1.02) rotate(-.6deg)}.gc .e{font-size:2rem}.gc small{display:block;color:var(--mut);font-weight:400}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.mc{aspect-ratio:1;font-size:1.8rem;padding:0}.mc.f{background:var(--soft);animation:pop2 .3s}
+#cv{width:100%;max-width:300px;display:block;margin:0 auto 10px;border-radius:14px;touch-action:none}
+.cf{position:fixed;top:-30px;font-size:1.4rem;z-index:9;pointer-events:none;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style></head><body>
+<main id="app"></main>
+<nav><a href="#home" data-v="home">Home</a><a href="#chat" data-v="chat">Chat</a><a href="#plan" data-v="plan">Plan</a><a href="#food" data-v="food">Food</a><a href="#grow" data-v="grow">Grow</a><a href="#play" data-v="play">Play</a></nav>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S={tasks:[],prices:{},pts:0,days:[],done:{},msgs:[],used:{d:'',n:0},food:{b:2000,s:3,c:1}};
+let P=[],EDIT=null,LIMIT=20;
+let ME=null,AM='in',AE='';
+const AV=['🧑🏾‍🎓','👩🏾‍🎓','🦁','🐆','🦅'];
+const D0=()=>({tasks:[],prices:{},pts:0,days:[],done:{},msgs:[],used:{d:'',n:0},food:{b:2000,s:3,c:1}});
+const KEY=()=>'hayah_d_'+(ME?ME.email:'guest');
+const loadData=()=>{Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,D0());try{const r=localStorage.getItem(KEY());if(r)Object.assign(S,JSON.parse(r))}catch(e){}};
+// Pilot auth: accounts live in this browser only. Replace with Supabase Auth for real accounts.
+class Api{
+ static tok(){try{return localStorage.getItem('hayah_t')||''}catch(e){return''}}
+ static async call(path,body){const r=await fetch('/api/'+path,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+Api.tok()},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw j.error||'Something went wrong. Try again.';return j}
+ static award(kind,id,score){return Api.call('award',{kind,id,score}).catch(()=>null)}
+}
+let CONTENT={tasks:[],quiz:[],words:[],label:''};
+const syncFrom=r=>{S.pts=r.pts;S.done=r.done;S.days=r.days;save()};
+class Auth{
+ static enter(j){if(j.token){try{localStorage.setItem('hayah_t',j.token)}catch(e){}}ME=j.user;loadData();syncFrom(j.progress);CONTENT=j.content}
+ static async signup(f){Auth.enter(await Api.call('signup',{...f,password:f.pw}))}
+ static async login(f){Auth.enter(await Api.call('login',{email:f.email,password:f.pw}))}
+ static async restore(){if(!Api.tok())return;try{Auth.enter(await Api.call('me'))}catch(e){}}
+ static out(){try{localStorage.removeItem('hayah_t')}catch(e){}ME=null}
+}
+const save=()=>{try{localStorage.setItem(KEY(),JSON.stringify(S))}catch(e){}};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ds(new Date());
+const N=n=>'₦'+Math.round(n).toLocaleString('en-NG');
+// Food data: estimates only, students can edit prices to match their market
+const F={rice:['Rice, 1 plate',500],beans:['Beans, 1 portion',400],garri:['Garri, 1 cup',200],bread:['Bread, half loaf',400],egg:['Egg, 1',300],yam:['Yam, 1 slice',300],plantain:['Plantain, 1',300],noodles:['Noodles, 1 pack',300],groundnut:['Groundnut, 1 cup',200],stew:['Stew, 1 serving',300],akara:['Akara, 3 pieces',300]};
+const M=[{n:'Rice, beans and stew',i:{rice:1,beans:1,stew:1},k:1,p:2},{n:'Soaked garri and groundnut',i:{garri:1,groundnut:1},k:0,p:1},{n:'Bread and akara',i:{bread:1,akara:1},k:0,p:1},{n:'Bread and two eggs',i:{bread:1,egg:2},k:1,p:2},{n:'Yam and egg sauce',i:{yam:2,egg:2,stew:1},k:1,p:2},{n:'Plantain and beans',i:{plantain:2,beans:1},k:1,p:2},{n:'Noodles and egg',i:{noodles:1,egg:1},k:1,p:1}];
+const pr=k=>S.prices[k]??F[k][1];
+const cost=m=>Object.entries(m.i).reduce((a,[k,q])=>a+q*pr(k),0);
+function mealPlan(b,slots,cook){
+ const o=M.filter(m=>cook||!m.k).map(m=>({...m,c:cost(m)})).sort((a,b)=>a.c-b.c);
+ let rem=b,out=[],used=new Set();
+ for(let s=0;s<slots;s++){const left=slots-s-1,ok=o.filter(m=>m.c+left*o[0].c<=rem);
+  if(!ok.length)return{ok:false,min:o[0].c*slots,cheap:o[0]};
+  ok.sort((x,y)=>(used.has(x.n)-used.has(y.n))||(y.p-x.p)||(x.c-y.c));
+  used.add(ok[0].n);out.push(ok[0]);rem-=ok[0].c}
+ return{ok:true,out,total:b-rem,left:rem}}
+// Challenges: curated library, no AI needed
+const C=[
+{id:'d1',k:'d',t:'Write tomorrow’s three must-do tasks on paper',p:10},
+{id:'d2',k:'d',t:'Do one 25-minute study block, phone out of reach',p:10},
+{id:'d3',k:'d',t:'Note everything you spent today, even ₦50',p:10},
+{id:'d4',k:'d',t:'Drink water and take a 10-minute walk between classes',p:10},
+{id:'d5',k:'d',t:'Message a coursemate and agree one study session this week',p:10},
+{id:'d6',k:'d',t:'Pack tomorrow’s bag and charge your phone tonight',p:10},
+{id:'d7',k:'d',t:'Pick the one assignment that is hardest and work on it for 20 minutes',p:10},
+{id:'s1',k:'s',t:'Build a one-page HTML page: a heading, a paragraph and a link',p:20},
+{id:'s2',k:'s',t:'Rewrite one CV bullet to start with an action verb and show a result',p:20},
+{id:'s3',k:'s',t:'In a spreadsheet, total five numbers with =SUM(), then make a simple chart',p:20},
+{id:'s4',k:'s',t:'Research one entry-level job: list three skills it asks for',p:20},
+{id:'s5',k:'s',t:'Create a free GitHub account and upload one small file',p:20},
+{id:'s6',k:'s',t:'Write a three-line professional bio for LinkedIn',p:20}];
+const dayN=()=>Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/864e5);
+const daily=()=>{const a=C.filter(c=>c.k==='d');return a[dayN()%a.length]};
+const isDone=c=>!!S.done[c.k==='d'?c.id+'@'+today():c.id];
+function toggle(id){const c=C.find(x=>x.id===id),key=c.k==='d'?id+'@'+today():id;
+ if(S.done[key]){delete S.done[key];S.pts=Math.max(0,S.pts-c.p)}else{S.done[key]=1;S.pts+=c.p;if(!S.days.includes(today()))S.days.push(today())}save()}
+// Chat: rule-based pilot assistant. Replace reply() with a call to your server-side AI route.
+function reply(t){const l=t.toLowerCase(),open=S.tasks.filter(x=>!x.done).sort(byPri);
+ if(/(kill myself|end my life|suicid|self.?harm|hurt myself|want to die)/.test(l))return'I’m really sorry you’re carrying this. Please reach out to someone you trust, a campus counsellor or a doctor right now, or local emergency services if you are in danger. I’m a planning companion and can’t replace real support. If you want, tell me what is happening.';
+ const n=t.replace(/,/g,'').match(/(\d{3,5})/);
+ if(n&&/food|eat|meal|hungry|₦|naira|budget|money/.test(l)){const r=mealPlan(+n[1],3,!/no cook|can’t cook|cannot cook|without cooking/.test(l));
+  if(!r.ok)return'With '+N(n[1])+' for three meals it is tight: the cheapest set I know costs about '+N(r.min)+'. Try two meals, or soaked garri and groundnut. Open Food to adjust prices. Prices are estimates.';
+  return'With '+N(n[1])+' today, one option:\n'+r.out.map((m,i)=>(i+1)+'. '+m.n+' (about '+N(m.c)+')').join('\n')+'\nTotal about '+N(r.total)+', leaving '+N(r.left)+'. These are estimates, so edit prices in Food.'}
+ if(/assign|test|exam|deadline|plan|lecture|evening|schedule|study/.test(l))return open.length?'Start with “'+open[0].title+'” and work in 50-minute blocks with 10-minute breaks. You have '+open.length+' open task'+(open.length>1?'s':'')+'. Open Plan and tap “Suggest my day” to set times.':'Add your lectures, assignments and deadlines in Plan, then tap “Suggest my day”. I’ll order them by priority and you approve before anything is saved.';
+ if(/html|css|web|excel|cv|skill|learn|code|career|job|behind/.test(l)){const s=C.filter(c=>c.k==='s'&&!isDone(c))[0];return s?'One small step is enough today: '+s.t+'. Mark it done in Grow when finished.':'You have finished every starter skill task. Pick one and make it harder.'}
+ if(/stress|tired|overwhelm|anxious|sad|lonely|lost/.test(l))return'That sounds heavy, and you don’t have to fix everything today. Pick one task that takes under 20 minutes and start there. Talking to a friend, lecturer or counsellor also helps if this keeps up.';
+ return'I can help with a day plan, a food budget, or one small skill step. Try: “I have ₦2,000 for food today”, “I have two assignments and a test”, or “Where do I start with web development?”'}
+function send(){const i=$('#q'),t=i.value.trim();if(!t)return;
+ if(S.used.d!==today())S.used={d:today(),n:0};
+ S.msgs.push({r:'u',t});
+ if(S.used.n>=LIMIT)S.msgs.push({r:'a',t:'You have reached today’s '+LIMIT+' message limit. It resets tomorrow. Plan, Food and Grow still work.'});
+ else{S.used.n++;S.msgs.push({r:'a',t:reply(t)})}
+ S.msgs=S.msgs.slice(-30);save();render()}
+const byPri=(a,b)=>({h:0,m:1,l:2}[a.pri]-{h:0,m:1,l:2}[b.pri])||a.date.localeCompare(b.date);
+const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+// Views
+function home(){const d=daily(),nx=S.tasks.filter(x=>!x.done).sort(byPri)[0],dots=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-6+i);return '<span class="'+(S.days.includes(ds(x))?'on':'')+'"></span>'}).join('');
+ return '<div class="c hero"><div class="av">'+ME.av+'</div><p class="m">Hi '+E(ME.nick)+'. '+E(ME.dept)+', '+E(ME.uni)+', '+E(ME.state)+'</p><h1>What do you need help with today?</h1><p class="m">Get a realistic plan, a budget that works and one small step you can finish.</p><div style="margin-top:10px"><a class="chip" href="#chat">Ask Hayah</a><a class="chip" href="#plan">Plan my day</a><a class="chip" href="#food">Eat on my budget</a><a class="chip" href="#grow">Learn a skill</a><a class="chip" href="#play">Play games</a><button data-a="logout">Log out</button></div></div>'
+ +'<div class="c"><h2>Today’s challenge</h2><p>'+E(d.t)+'</p><button data-a="tog" data-i="'+d.id+'" class="'+(isDone(d)?'g':'')+'">'+(isDone(d)?'Done':'Mark done (+'+d.p+')')+'</button></div>'
+ +'<div class="c"><h2>Next step</h2><p>'+(nx?E(nx.title)+' <span class="pill">'+nx.date+'</span>':'No tasks yet. Add your first one in Plan.')+'</p></div>'
+ +'<div class="c"><h2>'+lvl().n+'</h2><div class="bar"><i style="width:'+lvl().pc+'%"></i></div><p class="m">'+lvl().t+'</p></div><div class="c"><h2>Your week</h2><p class="dots">'+dots+'</p><p class="m">'+S.pts+' points. Missed days never reset your progress.</p></div>'
+ +'<div class="c"><h2>Why this exists</h2><p class="m">Students report skipping meals and classes as food and fuel costs rise: food inflation was 16.93% in May 2026 (NBS via Gazette NGR) and kerosene reached about ₦4,000 per litre in some states in April 2026 (NBS via Daily Trust). Many hostels also ban cooking. On skills, Jobberman found about six in ten graduates lack skills for available jobs (via BusinessDay), and a 2026 Proten report found nearly 60% of employers call graduates underprepared (via The Guardian).</p><p class="m">Hayah answers with a budget meal planner that has a no-cook option, a gentle daily plan, and small practical skill tasks. Food prices are estimates you can edit.</p></div>'}
+function chat(){const m=S.msgs.length?S.msgs:[{r:'a',t:'Hi, I’m Hayah. Tell me what is happening in your day. Pilot note: I am rule-based for now; the AI model connects through a server route next.'}];
+ return '<h1>Chat</h1><div id="log">'+m.map(x=>'<div class="b '+(x.r==='u'?'u':'a')+'">'+E(x.t).replace(/\n/g,'<br>')+'</div>').join('')+'</div><div class="r"><input id="q" maxlength="300" placeholder="e.g. I have ₦2,000 for food today" aria-label="Message"><button data-a="send">Send</button></div><p class="m">'+(LIMIT-(S.used.d===today()?S.used.n:0))+' messages left today. Please don’t share private details. Hayah is not a doctor, therapist or financial adviser.</p>'}
+function planV(){const e=EDIT&&S.tasks.find(x=>x.id===EDIT),L=[...S.tasks].sort((a,b)=>(a.done-b.done)||byPri(a,b));
+ const sg=P.length?'<div class="c"><h2>Suggested schedule</h2>'+P.map(p=>'<div class="t"><span class="pill">'+p.s+'</span><span class="x">'+E(p.title)+'</span></div>').join('')+'<p class="m">50 minutes of focus, then a 10-minute break. Change anything, or approve to save.</p><button data-a="approve">Approve schedule</button> <button class="g" data-a="clr">Discard</button></div>':'';
+ return '<h1>Plan</h1><div class="c"><div class="r"><input id="tt" placeholder="Lecture, assignment or personal task" maxlength="80" value="'+(e?E(e.title):'')+'" aria-label="Task"></div><div class="r" style="margin-top:8px"><input id="td" type="date" value="'+(e?e.date:today())+'" aria-label="Date"><select id="tp" aria-label="Priority"><option value="h"'+(e&&e.pri==='h'?' selected':'')+'>High</option><option value="m"'+(!e||e.pri==='m'?' selected':'')+'>Medium</option><option value="l"'+(e&&e.pri==='l'?' selected':'')+'>Low</option></select><button data-a="add">'+(e?'Save task':'Add task')+'</button></div></div>'
+ +'<div class="c"><div class="r"><label class="m">Start at <input id="st" type="time" value="17:00"></label><button class="y" data-a="sug">Suggest my day</button></div></div>'+sg
+ +'<div class="c">'+(L.length?L.map(x=>'<div class="t '+(x.done?'done':'')+'"><input type="checkbox" style="width:22px;flex:0 0 22px" data-a="ck" data-i="'+x.id+'" '+(x.done?'checked':'')+' aria-label="Done"><span class="x">'+E(x.title)+'<br><span class="m">'+x.date+(x.slot?' at '+x.slot:'')+'</span></span><span class="pill '+(x.pri==='h'?'hi':'')+'">'+{h:'High',m:'Medium',l:'Low'}[x.pri]+'</span><button class="g" data-a="ed" data-i="'+x.id+'">Edit</button><button class="g" data-a="del" data-i="'+x.id+'">Delete</button></div>').join(''):'<p class="m">No tasks yet. Add lectures, deadlines and rest time above.</p>')+'</div>'}
+function food(){const f=S.food,r=mealPlan(f.b,f.s,f.c);
+ return '<h1>Food</h1><div class="c"><div class="r"><label class="m">Budget today (₦)<input id="fb" type="number" min="0" step="100" value="'+f.b+'"></label><label class="m">Meals<select id="fs">'+[1,2,3].map(n=>'<option '+(n===f.s?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label class="m">Cooking<select id="fc"><option value="1"'+(f.c?' selected':'')+'>I can cook</option><option value="0"'+(!f.c?' selected':'')+'>No cooking</option></select></label></div><div style="margin-top:8px"><button data-a="calc">Plan my meals</button></div></div>'
+ +'<div class="c">'+(r.ok?'<h2>Your day</h2>'+r.out.map((m,i)=>'<div class="t"><span class="pill">Meal '+(i+1)+'</span><span class="x">'+m.n+'</span><b>'+N(m.c)+'</b></div>').join('')+'<p style="margin-top:8px"><b>Total '+N(r.total)+'</b>, '+N(r.left)+' left. Totals are added by the app, not guessed by AI.</p>':'<h2>Tight budget</h2><p>The cheapest set I have costs about '+N(r.min)+' for '+f.s+' meal'+(f.s>1?'s':'')+'. Try fewer meals, or raise the budget. Cheapest option: '+r.cheap.n+'.</p>')+'<p class="m">All prices are estimates, not live market prices. Edit them below to match your market.</p></div>'
+ +'<div class="c"><h2>Edit prices</h2><div class="r">'+Object.keys(F).map(k=>'<label class="m">'+F[k][0]+'<input type="number" min="0" step="50" data-p="'+k+'" value="'+pr(k)+'"></label>').join('')+'</div></div>'}
+function grow(){const row=c=>'<div class="t '+(isDone(c)?'done':'')+'"><span class="x">'+E(c.t)+'</span><button class="'+(isDone(c)?'g':'')+'" data-a="tog" data-i="'+c.id+'">'+(isDone(c)?'Done':'+'+c.p)+'</button></div>',d=daily();
+ return '<h1>Grow</h1><div class="c"><p class="m">'+S.pts+' points. One small step counts.</p></div><div class="c"><h2>Daily challenge</h2>'+row(d)+'</div><div class="c"><h2>For '+E(ME.dept)+'</h2><p class="m">Picked for your course at '+E(ME.uni)+'.</p>'+FT().map(row).join('')+'</div><div class="c"><h2>Practical skills</h2>'+C.filter(c=>c.k==='s').map(row).join('')+'</div><p class="m">Points are checked by the Hayah server.</p>'}
+const LV=[[0,'Fresher'],[40,'200 level'],[100,'300 level'],[200,'400 level'],[350,'Graduate']];
+function lvl(){let i=0;LV.forEach((l,k)=>{if(S.pts>=l[0])i=k});const a=LV[i],b=LV[i+1];return b?{n:a[1],pc:Math.round((S.pts-a[0])/(b[0]-a[0])*100),t:(b[0]-S.pts)+' points to '+b[1]}:{n:a[1],pc:100,t:'Top level. You made it.'}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+// Survive the day: [text, money, energy, study, outcome]
+const SC=[
+{q:'NEPA took the light overnight and your phone is at 8%. Lecturers drop updates in the class group.',o:[['Pay ₦200 at a charging kiosk',-200,0,1,'You saw it: the test moved to 2pm. You are ready.'],['Go without charging',0,-1,-1,'You missed the update and walked in late.'],['Charge at a friend’s room',0,-1,1,'Free, but you lost time chatting. Still up to date.']]},
+{q:'Lunch time. Your stomach is loud and money is not.',o:[['Cafeteria jollof, ₦1,500',-1500,2,0,'Full and happy, but your wallet felt that.'],['Rice and beans, ₦700',-700,2,0,'Solid choice. Full for the afternoon.'],['Soaked garri and groundnut, ₦400',-400,1,0,'Cheap and filling enough. Smart.'],['Skip lunch to save money',0,-2,-1,'You saved cash but could not focus in class.']]},
+{q:'Bus fare doubled for the evening lecture across campus.',o:[['Take a bike, ₦1,000',-1000,0,0,'Quick, but expensive.'],['Walk for 40 minutes',0,-1,0,'Free and you cleared your head.'],['Skip the lecture',0,0,-2,'You will pay for this one at exam time.']]},
+{q:'A coursemate invites you to a paid hangout tonight.',o:[['Go, ₦2,000',-2000,1,-1,'Fun night. Revision did not happen.'],['Join the free study group',0,0,1,'You learned more than you expected.'],['Stay in and revise alone',0,-1,2,'Quiet and productive.']]},
+{q:'An assignment is due at midnight. Printing costs ₦500.',o:[['Print it, ₦500',-500,0,2,'Submitted on paper, on time.'],['Email a softcopy to the lecturer',0,-1,1,'Accepted. A little stress, no cost.'],['Leave it for tomorrow',0,1,-2,'Rested, but marks will drop.']]},
+{q:'A senior offers you a side hustle selling snacks this evening.',o:[['Take it and earn ₦800',800,-1,0,'Tired, but you earned some cash.'],['Rest instead',0,1,0,'Recharged for tomorrow.']]}];
+let G=null;
+function surviveV(){
+ if(!G)return '<h1>Survive the day</h1><div class="c"><p>Play one student day. Every choice changes your money, energy and study progress. Can you finish with cash left and a good day behind you?</p><button class="y" data-a="gstart">Start the day</button></div>';
+ const st='<div class="st"><span class="pill hi">'+N(G.m)+'</span><span class="pill">Energy '+'⚡'.repeat(G.e)+'</span><span class="pill">Study '+'📘'.repeat(G.g)+'</span></div>',note=G.n?'<p class="m">'+E(G.n)+'</p>':'';
+ if(G.i<SC.length){const s=SC[G.i];return '<h1>Survive the day</h1>'+st+note+'<div class="c"><p class="m">Moment '+(G.i+1)+' of '+SC.length+'</p><p><b>'+E(s.q)+'</b></p>'+s.o.map((o,k)=>'<button class="ch" data-a="gpick" data-i="'+k+'"'+(G.m+o[1]<0?' disabled':'')+'>'+E(o[0])+'</button>').join('')+'</div>'}
+ const sc=G.g*2+G.e+(G.m>=500?2:0),r=sc>=12?['Top of the class','You balanced money, energy and books like a pro.']:sc>=8?['Solid day','You got through it. A few choices cost you, but you are fine.']:['Rough day','Hard days happen. Planning ahead makes them easier.'];
+ return '<h1>Day complete</h1>'+st+note+'<div class="c"><h2>'+r[0]+'</h2><p>'+r[1]+' You finished with '+N(G.m)+'.</p><p class="m">Plan the real thing in Food and Plan. Finishing a day once a day earns 15 points.</p><button data-a="gstart">Play again</button> <button class="g" data-a="gend">Done</button></div>'}
+const FLD=()=>{const d=(ME&&ME.dept||'').toLowerCase();return /comput|software|inform|cyber|data|program|engineer|tech/.test(d)?'tech':/busi|account|econ|financ|market|manage|bank|entrep/.test(d)?'biz':'gen'};
+const FT=()=>CONTENT.tasks;
+let GM=null,QZ=null,MG=null,RUN=null,SG=null;
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<26;i++){const s=document.createElement('span');s.className='cf';s.textContent=['🎉','✨','🟡','₦','⭐'][i%5];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2600)}}
+class Game{static gid='survive';
+ constructor(){this.on=true}
+ stop(){this.on=false}
+ award(n,m){Api.award('game',this.constructor.gid,n).then(r=>{if(r&&r.gained){syncFrom(r);toast('+'+r.gained+' points. '+m);if(r.gained>=10)confetti()}})}
+}
+class Quiz extends Game{static gid='quiz';
+ constructor(){super();this.q=CONTENT.quiz.map(x=>[x[0],[x[1],x[2],x[3]],0]).sort(()=>Math.random()-.5);this.i=0;this.ok=0;this.pick=null;this.opts=this.shuffle()}
+ shuffle(){const q=this.q[this.i];return q?q[1].map((t,k)=>({t,c:k===q[2]})).sort(()=>Math.random()-.5):[]}
+ answer(k){if(this.pick!==null)return;this.pick=k;if(this.opts[k].c)this.ok++}
+ next(){this.i++;this.pick=null;this.opts=this.shuffle();if(this.done)this.award(this.ok*5,'Quiz finished')}
+ get done(){return this.i>=this.q.length}
+}
+class Memory extends Game{static gid='mem';
+ constructor(){super();const e=['📚','💻','🧮','⚖️','🩺','🔧','🎓','💡'];this.c=[...e,...e].sort(()=>Math.random()-.5);this.f=[];this.m=[];this.mv=0}
+ flip(i){if(this.f.length>=2||this.f.includes(i)||this.m.includes(i))return;this.f.push(i);if(this.f.length===2){this.mv++;const[a,b]=this.f;if(this.c[a]===this.c[b]){this.m.push(a,b);this.f=[];if(this.m.length===16)this.award(Math.max(5,20-this.mv),'Solved in '+this.mv+' moves')}}}
+}
+class Runner extends Game{static gid='run';
+ constructor(cv){super();this.x=cv.getContext('2d');cv.width=300;cv.height=420;this.lane=1;this.o=[];this.t=0;this.sc=0;this.sp=4;this.coins=0;this.over=false;
+  this.k=e=>{if(e.key==='ArrowLeft')this.move(-1);if(e.key==='ArrowRight')this.move(1)};document.addEventListener('keydown',this.k);
+  cv.addEventListener('touchstart',e=>{this.tx=e.touches[0].clientX},{passive:true});cv.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-this.tx;if(Math.abs(d)>20)this.move(d>0?1:-1)});this.loop()}
+ move(d){this.lane=Math.max(0,Math.min(2,this.lane+d))}
+ stop(){super.stop();document.removeEventListener('keydown',this.k)}
+ loop(){if(!this.on)return;this.step();this.draw();requestAnimationFrame(()=>this.loop())}
+ step(){if(this.over)return;this.t++;this.sc++;this.sp=4+this.sc/300;if(this.t%Math.max(26,58-(this.sc/60|0))===0)this.o.push({l:Math.random()*3|0,y:-50,k:Math.random()<.35?'c':'b'});
+  this.o.forEach(o=>o.y+=this.sp);
+  this.o=this.o.filter(o=>{if(o.y>420)return false;if(o.l===this.lane&&o.y+48>320&&o.y<380){if(o.k==='c'){this.coins++;return false}this.over=true;if(this.coins)this.award(Math.min(10,this.coins),'Danfo dash over')}return true})}
+ draw(){const x=this.x;x.fillStyle='#2b2b2b';x.fillRect(0,0,300,420);x.strokeStyle='#888';x.lineWidth=3;x.setLineDash([16,16]);x.lineDashOffset=-this.t*this.sp/2;[100,200].forEach(l=>{x.beginPath();x.moveTo(l,0);x.lineTo(l,420);x.stroke()});
+  x.textAlign='center';this.o.forEach(o=>{const cx=o.l*100+50;if(o.k==='c'){x.font='28px sans-serif';x.fillText('🪙',cx,o.y+32)}else{x.fillStyle='#f2b01e';x.fillRect(cx-30,o.y,60,48);x.fillStyle='#111';x.fillRect(cx-30,o.y+18,60,6);x.font='bold 10px sans-serif';x.fillText('DANFO',cx,o.y+40)}});
+  x.font='34px sans-serif';x.fillText(ME.av,this.lane*100+50,370);x.fillStyle='#fff';x.font='bold 16px sans-serif';x.textAlign='left';x.fillText('₦'+this.coins*50+'   '+(this.sc/10|0)+'m',10,24);
+  if(this.over){x.fillStyle='rgba(0,0,0,.65)';x.fillRect(0,0,300,420);x.fillStyle='#fff';x.textAlign='center';x.font='bold 26px sans-serif';x.fillText('Crashed!',150,190);x.font='16px sans-serif';x.fillText('Coins: '+this.coins+'. Tap Back, then play again.',150,222)}}
+}
+function quizV(){const z=QZ;if(z.done)return `<h1>Quiz done</h1><div class='c'><div class='av'>${ME.av}</div><div class='bub'>You got ${z.ok} of ${z.q.length}. ${z.ok>=3?'Sharp work, '+E(ME.nick)+'!':'Good effort. Each round makes it stick.'}</div><button data-a='pick' data-i='quiz'>Play again</button></div>`;
+ const q=z.q[z.i],r=z.pick!==null;return `<h1>Course quiz</h1><p class='m'>Question ${z.i+1} of ${z.q.length}, for ${E(ME.dept)}</p><div class='c'><div class='av'>🧑🏾‍🏫</div><div class='bub'><b>${E(q[0])}</b></div>${z.opts.map((o,k)=>`<button class='ch' data-a='qa' data-i='${k}'${r?' disabled':''}${r&&o.c?" style='border:2px solid var(--pri)'":''}>${E(o.t)}</button>`).join('')}${r?`<div class='bub'>${z.opts[z.pick].c?'Correct! 🎉':'Not quite. The outlined answer was right.'}</div><button data-a='qn'>Next</button>`:''}</div>`}
+function memV(){return `<h1>Course match</h1><p class='m'>Moves: ${MG.mv}</p><div class='mg'>${MG.c.map((e,i)=>{const s=MG.f.includes(i)||MG.m.includes(i);return `<button class='mc${s?' f':''}' data-a='mf' data-i='${i}' aria-label='Card'>${s?e:'?'}</button>`}).join('')}</div>${MG.m.length===16?`<div class='bub'>Solved in ${MG.mv} moves!</div><button data-a='pick' data-i='mem'>Play again</button>`:''}`}
+class Scramble extends Game{static gid='scr';
+ constructor(){super();this.w=CONTENT.words.slice().sort(()=>Math.random()-.5).slice(0,5);this.i=0;this.ok=0;this.msg='';this.s=this.mix()}
+ mix(){const w=this.w[this.i];if(!w)return'';let s;do{s=[...w].sort(()=>Math.random()-.5).join('')}while(s===w);return s}
+ check(v){const w=this.w[this.i];if(v.trim().toLowerCase()===w){this.ok++;this.msg='Correct!'}else this.msg='It was '+w;this.i++;this.s=this.mix();if(this.done)this.award(this.ok*3,'Scramble finished')}
+ get done(){return this.i>=this.w.length}
+}
+function scrV(){const z=SG;if(z.done)return `<h1>Word scramble</h1><div class='c'><div class='av'>${ME.av}</div><div class='bub'>${z.ok} of ${z.w.length} right. ${E(z.msg)}</div><button data-a='pick' data-i='scr'>Play again</button></div>`;
+ return `<h1>Word scramble</h1><p class='m'>Word ${z.i+1} of ${z.w.length}, from ${E(CONTENT.label)}</p><div class='c'><div class='bub' style='font-size:1.8rem;letter-spacing:.2em;text-align:center'>${E(z.s)}</div>${z.msg?`<p class='m'>${E(z.msg)}</p>`:''}<div class='r'><input id='sw' autocomplete='off' autocapitalize='off' aria-label='Your answer'><button data-a='sc'>Check</button></div></div>`}
+const BK=`<button class='g' data-a='gback'>Back to games</button>`;
+function hubV(){
+ if(GM==='survive')return BK+surviveV();
+ if(GM==='quiz')return BK+quizV();
+ if(GM==='mem')return BK+memV();
+ if(GM==='scr')return BK+scrV();
+ if(GM==='run')return `${BK}<h1>Danfo dash</h1><p class='m'>Swipe, tap the buttons or use arrow keys. Dodge danfos, grab coins.</p><canvas id='cv'></canvas><div class='r'><button data-a='rl'>Left</button><button data-a='rr'>Right</button></div>`;
+ const g=[['scr','🔤','Word scramble','Unscramble words from your field.'],['run','🚌','Danfo dash','Subway-style runner. Dodge danfos, grab coins.'],['quiz','🧠','Course quiz','Your avatar quizzes you on your field.'],['mem','🧩','Course match','Flip cards and match the pairs.'],['survive','🏠','Survive the day','Make money choices through a student day.']];
+ return `<h1>Play</h1>${g.map(x=>`<button class='gc' data-a='pick' data-i='${x[0]}'><span class='e'>${x[1]}</span><span><b>${x[2]}</b><small>${x[3]}</small></span></button>`).join('')}`}
+function authV(){const up=AM==='up';return `<div class='c hero'><div class='av'>🎓</div><h1>Hayah AI</h1><p>Plan your day, eat on budget, level up your skills and play.</p></div><div class='c'><h2>${up?'Create your account':'Welcome back'}</h2><p class='m'>Your account and points are stored on the Hayah server.</p><div class='r'><input id='ae' type='email' placeholder='Email' autocomplete='email'><input id='ap' type='password' placeholder='Password (6+ characters)' autocomplete='${up?'new':'current'}-password'></div>${up?`<div class='r' style='margin-top:8px'><input id='an' placeholder='Nickname' maxlength='16'><select id='av' aria-label='Avatar'>${AV.map(a=>`<option>${a}</option>`).join('')}</select></div><div class='r' style='margin-top:8px'><input id='au' placeholder='University'><input id='as' placeholder='State'></div><div class='r' style='margin-top:8px'><input id='ad' placeholder='Course or department, e.g. Software Engineering'></div>`:''}<p style='color:#d93025;font-weight:600' role='alert'>${E(AE)}</p><div class='r'><button data-a='auth'>${up?'Sign up':'Log in'}</button><button class='g' data-a='amode'>${up?'I have an account':'Create account'}</button></div></div>`}
+const V={home,chat,plan:planV,food,grow,play:hubV};
+function render(){if(!ME){document.querySelector('nav').style.display='none';$('#app').innerHTML=authV();return}document.querySelector('nav').style.display='';const h=(location.hash||'#home').slice(1),v=V[h]?h:'home';if(RUN&&(v!=='play'||GM!=='run')){RUN.stop();RUN=null;if(v!=='play')GM=null}$('#app').innerHTML=V[v]();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='chat'){const l=$('#log');l.scrollTop=l.scrollHeight}}
+const A={
+ send,tog:async i=>{const c=C.find(x=>x.id===i)||CONTENT.tasks.find(x=>x.id===i);if(!c||isDone(c))return;const r=await Api.award('challenge',i);if(r){syncFrom(r);render();toast('+'+r.gained+' points. Nice one!');if(r.gained>=20)confetti()}},
+ add(){const t=$('#tt').value.trim();if(!t)return;const o={title:t.slice(0,80),date:$('#td').value||today(),pri:$('#tp').value};
+  if(EDIT){Object.assign(S.tasks.find(x=>x.id===EDIT),o);EDIT=null}else S.tasks.push({id:Date.now(),done:false,...o});save();render()},
+ ed(i){EDIT=+i;render()},del(i){S.tasks=S.tasks.filter(x=>x.id!==+i);save();render()},
+ ck(i){const t=S.tasks.find(x=>x.id===+i);t.done=!t.done;save();render()},
+ sug(){const v=($('#st').value||'17:00').split(':').map(Number);let t=v[0]*60+v[1];P=S.tasks.filter(x=>!x.done&&x.date<=today()).sort(byPri).map(x=>{const s=hm(t)+' to '+hm(t+50);t+=60;return{id:x.id,title:x.title,s}});if(!P.length)P=[];render()},
+ approve(){P.forEach(p=>{const t=S.tasks.find(x=>x.id===p.id);if(t)t.slot=p.s});P=[];save();render()},clr(){P=[];render()},
+ calc(){S.food={b:+$('#fb').value||0,s:+$('#fs').value,c:+$('#fc').value};save();render()}};
+Object.assign(A,{async auth(){const g=id=>($('#'+id)||{}).value||'',f={email:g('ae').trim(),pw:g('ap'),nick:g('an').trim(),uni:g('au').trim(),state:g('as').trim(),dept:g('ad').trim(),av:g('av')};
+ try{if(!/\S+@\S+\.\S+/.test(f.email)||f.pw.length<6)throw'Enter a valid email and a password of 6 or more characters.';if(AM==='up'){if(!f.nick||!f.uni||!f.state||!f.dept)throw'Fill in nickname, university, state and course.';await Auth.signup(f)}else await Auth.login(f);AE='';location.hash='#home'}catch(e){AE=typeof e==='string'?e:'Could not save. Allow site storage and try again.'}render()},
+amode(){AM=AM==='up'?'in':'up';AE='';render()},logout(){Auth.out();G=GM=null;P=[];render()},
+pick(g){if(RUN){RUN.stop();RUN=null}GM=g;if(g==='quiz')QZ=new Quiz();if(g==='mem')MG=new Memory();if(g==='scr')SG=new Scramble();if(g==='survive')G=null;render();if(g==='run')RUN=new Runner($('#cv'))},
+gback(){GM=null;render()},sc(){SG.check(($('#sw')||{}).value||'');render()},qa(i){QZ.answer(+i);render()},qn(){QZ.next();render()},rl(){RUN&&RUN.move(-1)},rr(){RUN&&RUN.move(1)},
+mf(i){MG.flip(+i);render();if(MG.f.length===2)setTimeout(()=>{MG.f=[];render()},700)},
+gstart(){G={i:0,m:3000,e:3,g:2,n:''};render()},gend(){G=null;render()},gpick(i){const o=SC[G.i].o[+i];G.m=Math.max(0,G.m+o[1]);G.e=Math.max(0,Math.min(5,G.e+o[2]));G.g=Math.max(0,Math.min(5,G.g+o[3]));G.n=o[4];G.i++;if(G.i>=SC.length)new Game().award(15,'Day complete');render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&b.type!=='checkbox'&&A[b.dataset.a])A[b.dataset.a](b.dataset.i)});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a==='ck')A.ck(t.dataset.i);else if(t.dataset.p){S.prices[t.dataset.p]=Math.max(0,+t.value||0);save();render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='q')send()});
+addEventListener('hashchange',render);render();Auth.restore().then(render);
+</script></body></html>

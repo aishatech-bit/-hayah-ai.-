@@ -1,0 +1,1 @@
+{"name":"hayah-ai","version":"1.0.0","private":true,"description":"Hayah AI: student-life companion","scripts":{"start":"node src/server.js"},"engines":{"node":">=18"},"dependencies":{"express":"^4.19.2"}}
